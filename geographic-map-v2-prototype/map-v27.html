@@ -626,7 +626,7 @@ async function loadGrade5Cliopatria(targetYear){
   let courseFeatures=data.features.filter(f=>(g5ShowAllPolities||g5IsInGrade5Course(f.properties?.Name))&&g5Translate(String(f.properties?.Name||''))!=='Название не установлено');
   // Для школьного масштаба убираем мелкие региональные названия Индии,
   // если в том же срезе показана крупная держава (Маурьи, Кушаны или Гупты).
-  if(targetYear===-1500){courseFeatures=courseFeatures.map(f=>/assyria/i.test(String(f.properties?.Name||''))?({...f,properties:{...f.properties,SourceNote:'Ашшур и ассирийская политическая традиция сохранялись, но Северная Месопотамия находилась под господством Митанни. Контур не следует читать как независимую крупную державу.'}}):f);}
+  if(targetYear===-1750||targetYear===-1500){courseFeatures=courseFeatures.map(f=>/assyria/i.test(String(f.properties?.Name||''))?({...f,properties:{...f.properties,SourceNote:targetYear===-1750?'Ашшур и ассирийская политическая традиция сохранялись, однако после расширения власти Хаммурапи самостоятельность Ассирии была ограничена. Контур не следует читать как равную Вавилону империю.':'Ашшур и ассирийская политическая традиция сохранялись, но Северная Месопотамия находилась под господством Митанни. Контур не следует читать как независимую крупную державу.'}}):f);}
   if(!g5ShowAllPolities&&targetYear>=-300&&targetYear<=500){
    const majorIndia=courseFeatures.some(f=>/(maurya|mauryan|kushan|gupta)/i.test(String(f.properties?.Name||'')));
    if(majorIndia)courseFeatures=courseFeatures.filter(f=>!/(vakataka|kadamba|maitraka|kamarupa|kalabhra|pallava|western satrap|western kshatrap|anuradhapura|indo-greek|indo-scythian|indo-parthian|kidarite|white hun)/i.test(String(f.properties?.Name||'')));
@@ -669,7 +669,7 @@ async function loadGrade5Cliopatria(targetYear){
    const p=f.properties||{},name=g5Translate(p.Name||'');
    if(name!=='Название требует проверки')l.bindTooltip(name,{sticky:true,direction:'center',className:'polity-label',opacity:.97});
    l.on('click',()=>g5SelectPolity(p));
-   l.bindPopup('<strong>'+name+'</strong><br><b>Краткая историческая справка</b><br>'+g5HistoricalBrief(p.Name,name,Number(p.Year))+'<br><span class=\'small\'>Дата исторического среза: '+(Number(p.Year)<0?Math.abs(Number(p.Year))+' г. до н. э.':Number(p.Year)+' г. н. э.')+'</span>');
+   l.bindPopup('<strong>'+name+'</strong><br><b>Краткая историческая справка</b><br>'+g5HistoricalBrief(p.Name,name,Number(p.Year))+(p.SourceNote?'<br><span class=\'small\'>'+p.SourceNote+'</span>':'')+'<br><span class=\'small\'>Дата исторического среза: '+(Number(p.Year)<0?Math.abs(Number(p.Year))+' г. до н. э.':Number(p.Year)+' г. н. э.')+'</span>');
   }}).addTo(g5PolityLayer);
   const unique=new Map();courseFeatures.forEach(f=>{const p=f.properties||{};if(p.Name&&!unique.has(p.Name))unique.set(p.Name,p);});
   g5LegendEntries=[...unique.entries()].sort((a,b)=>g5Translate(a[0]).localeCompare(g5Translate(b[0]),'ru'));renderG5Legend();
@@ -730,7 +730,7 @@ scythians:{name:'Скифские области Северного Причер
 north_black_sea_greek:{name:'Античные города Северного Причерноморья',info:'Греческие колонии и города-государства возникали на побережьях Чёрного моря в разные периоды. Среди них — Ольвия, Пантикапей, Фанагория и позднее Херсонес. Пунктирная область обозначает регион городов, а не территорию единой греческой державы.'},
 sarmatians:{name:'Сарматские области',info:'В последние века до н. э. и первые века н. э. сарматские группы занимали степи к северу от Чёрного моря и дальше на восток. Контур — ориентировочная зона расселения, а не граница централизованной империи.'}
 };
-// Политические контуры загружаются из Aligned учебная реконструкция v1.2.
+// Политические контуры загружаются из набора данных Aligned Cliopatria v1.2.
 // Ручные схематические многоугольники государств удалены; географические ориентиры и маршруты остаются отдельными слоями.
 const eraData=[
 {date:'ок. 3200 г. до н. э.',title:'Ранние центры Египта и города Междуречья',text:'Около 3200 г. до н. э. в долине Нила существовали ранние центры Верхнего и Нижнего Египта, но объединённое царство ещё не сложилось: объединение обычно относят примерно к 3100 г. до н. э. В Южном Междуречье одновременно развивались самостоятельные города-государства Шумера — Ур, Урук, Лагаш и другие. Это не единая шумерская империя. Границы ранних политических центров реконструируются особенно приблизительно.',keys:['egypt','sumer']},
