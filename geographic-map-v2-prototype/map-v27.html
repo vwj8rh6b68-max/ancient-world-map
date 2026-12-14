@@ -622,7 +622,7 @@ function renderG5Legend(){
  if(!rows.length)box.textContent='В этом срезе нет образований с таким названием.';
 }
 function g5SelectPolity(p){
- const name=g5Translate(p.Name),year=Number(p.Year),rawName=String(p.Name||''),parts=g5ActiveFeatures.filter(f=>f.properties?.Name===rawName),sumArea=parts.reduce((sum,f)=>sum+Number(f.properties?.AreaSqKM||0),0),area=sumArea>0?sumArea:Number(p.AreaSqKM);
+ const name=g5Translate(p.Name),year=Number(p.Year),rawName=String(p.Name||''),polityParts=g5ActiveFeatures.filter(f=>f.properties?.Name===rawName),sumArea=polityParts.reduce((sum,f)=>sum+Number(f.properties?.AreaSqKM||0),0),area=sumArea>0?sumArea:Number(p.AreaSqKM);
  document.getElementById('stateTitle').textContent=name;
  const parts=[g5HistoricalBrief(rawName,name,year)];if(p.SourceNote)parts.push(p.SourceNote);
  
