@@ -613,7 +613,7 @@ function renderG5Legend(){
   const b=document.createElement('span'),sw=document.createElement('i');
   b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Показать на карте: '+g5Translate(raw));
   sw.className='swatch';sw.style.background=g5Color(p.Color);b.append(sw,document.createTextNode(g5Translate(raw)));
-  const activate=()=>{const feature=g5ActiveFeatures.find(f=>f.properties?.Name===raw);if(!feature)return;const bounds=L.geoJSON(feature).getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.2),{maxZoom:6});g5SelectPolity(p);};
+  const activate=()=>{const features=g5ActiveFeatures.filter(f=>f.properties?.Name===raw);if(!features.length)return;const bounds=L.geoJSON({type:'FeatureCollection',features}).getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.2),{maxZoom:6});g5SelectPolity(p);};
   b.addEventListener('click',activate);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
   box.appendChild(b);
  });
@@ -621,7 +621,7 @@ function renderG5Legend(){
  if(!rows.length)box.textContent='В этом срезе нет образований с таким названием.';
 }
 function g5SelectPolity(p){
- const name=g5Translate(p.Name),year=Number(p.Year),area=Number(p.AreaSqKM),rawName=String(p.Name||''),isPeriod=/period|civilization|culture|world|region/i.test(rawName);
+ const name=g5Translate(p.Name),year=Number(p.Year),rawName=String(p.Name||''),parts=g5ActiveFeatures.filter(f=>f.properties?.Name===rawName),sumArea=parts.reduce((sum,f)=>sum+Number(f.properties?.AreaSqKM||0),0),area=sumArea>0?sumArea:Number(p.AreaSqKM);
  document.getElementById('stateTitle').textContent=name;
  const parts=[g5HistoricalBrief(rawName,name,year)];if(p.SourceNote)parts.push(p.SourceNote);
  
