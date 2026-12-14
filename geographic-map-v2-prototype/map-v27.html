@@ -1040,6 +1040,7 @@ setEgyptCity('Гиза',[1,2,3,4,5,6,7,8,9,10,11,12],{});
 setEgyptCity('Фивы',[1,2,3,4,5,6,7,8,9,10,11,12],{3:'важнейшая царская резиденция Нового царства'});
 setEgyptCity('Асуан',[0,1,2,3,4,5,6,7,8,9,10,11,12],{});
 setEgyptCity('Аварис',[3],{});
+const sais600=cities.find(c=>c[0]==='Саис');if(sais600){sais600[5]=sais600[5]||{};sais600[5][5]='столица Египта при XXVI династии';}
 window.cityLayer=L.layerGroup(cities.filter(c=>c[4].includes(idx)).map(([name,lat,lon,info,eras,roles])=>{const role=roles?.[idx],capital=!!role&&!/(бывш|ранее|прежн|вскоре|будущ|торгов|религиоз|под властью|под влиянием)/i.test(role),marker=L.circleMarker([lat,lon],{radius:capital?7:4,color:'#fff',weight:capital?2.2:1,fillColor:capital?'#d39a27':'#273746',fillOpacity:1});marker.bindPopup('<strong>'+name+'</strong><br><b>'+(role?role[0].toUpperCase()+role.slice(1):'Город / исторический центр; не столица в данном срезе')+'</b><br>'+info);marker.bindTooltip((capital?'★ ':'')+name,{permanent:false,direction:'top',offset:[0,-5],className:'city-tooltip'});return marker;})).addTo(map);
 const mesopotamiaCities=[
  ['Ур',30.962,46.103,'Важный город Южного Междуречья. В ранний период был центром самостоятельного шумерского города-государства; в эпоху Аккада продолжал существовать в составе более крупной державы.',[0,1],{0:'центр города-государства'}],
@@ -1065,6 +1066,7 @@ setMesoCity('Вавилон',[1,2,3,4,5,6,7,8,9,10],{2:'столица Вави�
 setMesoCity('Ашшур',[1,2,3,4],{2:'важный торговый и культовый центр; после походов Хаммурапи находился под властью Вавилона',3:'город Ашшур находился в сфере влияния Митанни',4:'важный религиозный центр Ассирии'});
 setMesoCity('Ниневия',[2,3,4],{4:'царская столица Новоассирийской державы'});
 setMesoCity('Кальху (Нимруд)',[4],{4:'прежняя царская столица Ассирии; важный городской центр'});
+const babylon600=mesopotamiaCities.find(c=>c[0]==='Вавилон');if(babylon600){babylon600[5]=babylon600[5]||{};babylon600[5][5]='столица Нововавилонского царства';}
 window.mesoCityLayer=L.layerGroup(mesopotamiaCities.filter(c=>c[4].includes(idx)).map(([name,lat,lon,info,eras,roles])=>{const role=roles?.[idx],capital=!!role&&!/(бывш|ранее|прежн|вскоре|будущ|торгов|религиоз|под властью|под влиянием)/i.test(role),marker=L.circleMarker([lat,lon],{radius:capital?7:4.5,color:'#fff',weight:capital?2.2:1.5,fillColor:capital?'#d39a27':'#7b382b',fillOpacity:1});marker.bindPopup('<strong>'+name+'</strong><br><b>'+(role?role[0].toUpperCase()+role.slice(1):'Город / исторический центр; не столица в данном срезе')+'</b><br>'+info);marker.bindTooltip((capital?'★ ':'')+name,{permanent:false,direction:'top',offset:[0,-5],className:'city-tooltip'});return marker;})).addTo(map);
 const worldCities=[
  ['Рим',41.89,12.49,'Политический центр Рима; в 250 г. до н. э. — столица республики, позднее — важнейший город империи. В 476 г. последний западный император был смещён в Равенне, а не в Риме.',[6,7,8,9],{6:'столица Римской республики',7:'столица Римской империи'}],
@@ -1212,6 +1214,12 @@ setWorldCity('Аполлония Понтийская',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Сибарис',[4,5],{});
 ['Византий','Кирена','Ольвия','Пантикапей','Синопа','Аполлония Понтийская','Истрия','Массалия'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5)){row[4].push(5);row[4].sort((a,b)=>a-b);}});
 ['Иерусалим','Напата','Мариб','Мероэ','Таксила'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5))row[4].push(5);if(row)row[4].sort((a,b)=>a-b);});
+['Сузы','Экбатаны'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5))row[4].push(5);if(row)row[4].sort((a,b)=>a-b);});
+const role600=(name,role)=>{const row=worldCities.find(c=>c[0]===name);if(row){row[5]=row[5]||{};row[5][5]=role;}};
+role600('Карфаген','центр Карфагенской державы');
+role600('Афины','центр афинского полиса');
+role600('Спарта','центр спартанского полиса');
+role600('Экбатаны','столица Мидийской державы');
 const jerusalem600=worldCities.find(c=>c[0]==='Иерусалим');if(jerusalem600){jerusalem600[5]=jerusalem600[5]||{};jerusalem600[5][5]='столица Иудейского царства';}
 const napata600=worldCities.find(c=>c[0]==='Напата');if(napata600){napata600[5]=napata600[5]||{};napata600[5][5]='столица Кушитского царства';}
 const marib600=worldCities.find(c=>c[0]==='Мариб');if(marib600){marib600[5]=marib600[5]||{};marib600[5][5]='столица Сабейского царства';}
