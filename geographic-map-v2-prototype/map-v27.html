@@ -428,7 +428,7 @@ button{background:#304d61;color:white;border:0;font-weight:650}.curriculum-panel
 <script>
 // Helpers for synchronizing city appearances with the selected chronology.
 function shiftEraIndices(rows){
- const indexMap={0:0,1:1,2:3,3:4,5:5,6:6,7:7,8:10,9:11,10:12};
+ const indexMap={0:0,1:1,2:3,3:4,4:5,5:6,6:7,7:8,8:11,9:12,10:13};
  rows.forEach(row=>{
   if(Array.isArray(row[4]))row[4]=[...new Set(row[4].map(i=>indexMap[i]).filter(Number.isInteger))].sort((a,b)=>a-b);
   if(row[5]&&typeof row[5]==='object'){
@@ -437,6 +437,9 @@ function shiftEraIndices(rows){
  });
  return rows;
 }
+function mapCurrent13Index(i){return i>=5?i+1:i;}
+function mapCurrent13Roles(roles={}){const next={};Object.entries(roles).forEach(([k,v])=>{next[mapCurrent13Index(Number(k))]=v;});return next;}
+function shiftCurrent13EraRows(rows){rows.forEach(row=>{if(Array.isArray(row[4]))row[4]=row[4].map(mapCurrent13Index);if(row[5]&&typeof row[5]==='object')row[5]=mapCurrent13Roles(row[5]);});return rows;}
 const map=L.map('map',{zoomControl:true,preferCanvas:true,zoomSnap:0.25,zoomDelta:0.5,wheelPxPerZoomLevel:160,zoomAnimation:true,fadeAnimation:true,markerZoomAnimation:true}).setView([29.0,35.0],4);
 map.attributionControl.remove();
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:8,attribution:''}).addTo(map);
@@ -1014,7 +1017,7 @@ window.mesopotamiaRiverLayer=L.layerGroup([
 const cities=[['Саис',30.97,30.77,'Город в западной дельте Нила. При XXVI династии (Саисской династии) в VII–VI вв. до н. э. был царской резиденцией и столицей Египта.',[2,3],{2:'столица Египта при XXVI династии',3:'столица Египта при XXVI династии'}],['Мемфис',29.85,31.25,'Один из важнейших политических и административных центров Египта у начала дельты Нила; его значение менялось в разные эпохи.',[0,1,3,4,5]],['Гиза',29.98,31.13,'Древний некрополь пирамид рядом с Мемфисом. Пирамидный комплекс относится к эпохе Древнего царства, а не к Новому царству.',[1,3,4,5]],['Фивы',25.7,32.65,'Один из главных царских и религиозных центров Египта; в эпоху Нового царства здесь находилась важнейшая царская резиденция.',[1,3,4,5],{1:'важнейшая царская резиденция Нового царства'}],['Асуан',24.09,32.9,'Район первого порога Нила и южной границы Египта в разные периоды.',[0,1,3,4,5]],['Аварис',30.8,32.0,'Бывший центр гиксосов. После их изгнания около 1550 г. до н. э. город утратил прежнее политическое значение; здесь он отмечен как исторический ориентир, а не столица Нового царства.',[1]]];
 shiftEraIndices(cities);
 // Проверенные городские ориентиры Египта добавляются на срез Аккада и эпохи Новоассирийской державы.
-['Мемфис','Фивы','Асуан'].forEach(name=>{const city=cities.find(row=>row[0]===name);if(city){[1,3,4,5].forEach(period=>{if(!city[4].includes(period))city[4].push(period);});}});
+['Мемфис','Фивы','Асуан'].forEach(name=>{const city=cities.find(row=>row[0]===name);if(city){[1,3,4,5].forEach(period=>{if(!city[4].includes(period))city[4].push(mapCurrent13Index(period));});}});
 const memphisCity=cities.find(row=>row[0]==='Мемфис');if(memphisCity)memphisCity[3]='Один из важнейших политических центров Египта у начала дельты Нила. В 671 г. до н. э. город был захвачен ассирийским царём Асархаддоном; этот эпизод был частью расширения Ассирийской державы и не означал прочного подчинения всей долины Нила.';
 const saisCity=cities.find(row=>row[0]==='Саис');if(saisCity){saisCity[4]=[4,5];saisCity[5]={};}
 
@@ -1026,7 +1029,7 @@ const saisCity=cities.find(row=>row[0]==='Саис');if(saisCity){saisCity[4]=[4
 const memphis=cities.find(row=>row[0]==='Мемфис');
 if(memphis){memphis[5]=memphis[5]||{};memphis[5][1]='главный политический центр Египта эпохи Древнего царства';}
 
-const setEgyptCity=(name,eras,roles={})=>{const row=cities.find(c=>c[0]===name);if(row){row[4]=eras;row[5]=roles;}};
+const setEgyptCity=(name,eras,roles={})=>{const row=cities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
 setEgyptCity('Саис',[4,5],{});
 setEgyptCity('Мемфис',[1,2,3,4,5,6,7,8,9,10,11,12],{1:'главный политический центр Египта эпохи Древнего царства'});
 setEgyptCity('Гиза',[1,2,3,4,5,6,7,8,9,10,11,12],{});
@@ -1050,7 +1053,7 @@ shiftEraIndices(mesopotamiaCities);
  if(city&&!city[4].includes(1))city[4].push(1);
 });
 
-const setMesoCity=(name,eras,roles={})=>{const row=mesopotamiaCities.find(c=>c[0]===name);if(row){row[4]=eras;row[5]=roles;}};
+const setMesoCity=(name,eras,roles={})=>{const row=mesopotamiaCities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
 setMesoCity('Ур',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
 setMesoCity('Урук',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
 setMesoCity('Лагаш',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
@@ -1084,6 +1087,7 @@ const worldCities=[
  ['Экбатаны',34.80,48.52,'Древний город Мидии, использовавшийся Ахеменидами как сезонная летняя царская резиденция.',[4,5],{4:'сезонная летняя царская резиденция Ахеменидов'}]
 ];
 shiftEraIndices(worldCities);
+const worldCityBaseCount=worldCities.length;
 // Дополнительные города для тем об Индской цивилизации и Сражающихся царствах Китая.
 worldCities.push(
  ['Хараппа',30.63,72.86,'Один из крупнейших городских центров Индской (Хараппской) цивилизации III–II тысячелетий до н. э.',[1]],
@@ -1151,7 +1155,8 @@ worldCities.push(
  ['Петра',30.328,35.444,'Столица Набатейского царства и узел торговых путей Аравии и Леванта.',[8,9,10],{8:'столица Набатейского царства',9:'столица Набатейского царства',10:'столица Набатейского царства'}],
  ['Арташат',39.95,44.56,'Один из главных царских центров древней Армении.',[9,10],{9:'царская столица Армянского царства',10:'один из политических центров Армении'}]
 );
-const setWorldCity=(name,eras,roles={})=>{const row=worldCities.find(c=>c[0]===name);if(row){row[4]=eras;row[5]=roles;}};
+shiftCurrent13EraRows(worldCities.slice(worldCityBaseCount));
+const setWorldCity=(name,eras,roles={})=>{const row=worldCities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
 setWorldCity('Рим',[4,5,6,7,8,9,10,11,12],{5:'центр Римской республики',6:'центр Римской республики',7:'столица Римской республики',8:'столица Римской республики',9:'столица Римской республики',10:'столица Римской империи',11:'важнейший город Римской империи'});
 setWorldCity('Карфаген',[4,5,6,7,8,10,11,12],{5:'центр Карфагенской державы',6:'центр Карфагенской державы',7:'центр Карфагенской державы',8:'центр Карфагенской державы',12:'столица Вандальского королевства'});
 setWorldCity('Афины',[4,5,6,7,8,9,10,11,12],{});
