@@ -483,6 +483,15 @@ Object.assign(g5Names,{
  'Etruscan city states':'Этрусские города-государства','Etruscans':'Этруски','Carthaginian Republic':'Карфагенская республика',
  'Upper Egypt':'Верхний Египет','Lower Egypt':'Нижний Египет'
 });
+Object.assign(g5Names,{
+ 'Babylonian Kingdom':'Вавилонское царство',
+ 'Phoenician city states':'Финикийские города-государства',
+ 'Shang Dynasty':'Династия Шан',
+ 'Zhou Dynasty':'Династия Чжоу',
+ 'Qin State':'Царство Цинь',
+ 'Qin Dynasty':'Династия Цинь',
+ 'Han Dynasty':'Династия Хань'
+});
 function g5Translate(n){const v=String(n||'').trim();if(!v)return 'Название не установлено';if(idx===7&&g5IsWarringStatesPolity(v)){const m=v.match(/^(qin|chu|qi|yan|zhao|wei|han)/i);const labels={qin:'Цинь',chu:'Чу',qi:'Ци',yan:'Янь',zhao:'Чжао',wei:'Вэй',han:'Хань'};if(m)return 'Царство '+labels[m[1].toLowerCase()];}if(g5Names[v])return g5Names[v];
  const patterns=[[/^Kingdom of (.+)$/i,(_,x)=>'≈ Царство '+g5TransliterateName(x)],[/^(.+) Kingdom$/i,(_,x)=>'Царство '+g5TransliterateName(x)],[/^(.+) Empire$/i,(_,x)=>'≈ Держава '+g5TransliterateName(x)],[/^(.+) Dynasty$/i,(_,x)=>'≈ Династия '+g5TransliterateName(x)],[/^(.+) dynasty$/i,(_,x)=>'Династия '+g5TransliterateName(x)],[/^(.+) city-states$/i,(_,x)=>'≈ города-государства '+g5TransliterateName(x)],[/^(.+) Civilization$/i,(_,x)=>'≈ цивилизация '+g5TransliterateName(x)],[/^(.+) civilization$/i,(_,x)=>'Цивилизация '+g5TransliterateName(x)]];
  for(const [re,fn] of patterns){const m=v.match(re);if(m)return fn(...m);}
