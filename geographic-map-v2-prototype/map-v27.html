@@ -1057,7 +1057,7 @@ shiftEraIndices(mesopotamiaCities);
  if(city&&!city[4].includes(1))city[4].push(1);
 });
 
-const setMesoCity=(name,eras,roles={})=>{const row=mesopotamiaCities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
+const setMesoCity=(name,eras,roles={})=>{const row=mesopotamiaCities.find(c=>c[0]===name);if(row){row[4]=mapCurrent13Eras(eras);row[5]=mapCurrent13Roles(roles);}};
 setMesoCity('Ур',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
 setMesoCity('Урук',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
 setMesoCity('Лагаш',[0,1,2,3,4,5],{0:'центр шумерского города-государства'});
@@ -1161,7 +1161,7 @@ worldCities.push(
  ['Арташат',39.95,44.56,'Один из главных царских центров древней Армении.',[9,10],{9:'царская столица Армянского царства',10:'один из политических центров Армении'}]
 );
 shiftCurrent13EraRows(worldCities.slice(worldCityBaseCount));
-const setWorldCity=(name,eras,roles={})=>{const row=worldCities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
+const setWorldCity=(name,eras,roles={})=>{const row=worldCities.find(c=>c[0]===name);if(row){row[4]=mapCurrent13Eras(eras);row[5]=mapCurrent13Roles(roles);}};
 setWorldCity('Рим',[4,5,6,7,8,9,10,11,12],{5:'центр Римской республики',6:'центр Римской республики',7:'столица Римской республики',8:'столица Римской республики',9:'столица Римской республики',10:'столица Римской империи',11:'важнейший город Римской империи'});
 setWorldCity('Карфаген',[4,5,6,7,8,10,11,12],{5:'центр Карфагенской державы',6:'центр Карфагенской державы',7:'центр Карфагенской державы',8:'центр Карфагенской державы',12:'столица Вандальского королевства'});
 setWorldCity('Афины',[4,5,6,7,8,9,10,11,12],{});
@@ -1211,6 +1211,10 @@ setWorldCity('Эмпорий',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Аполлония Понтийская',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Сибарис',[4,5],{});
 ['Византий','Кирена','Ольвия','Пантикапей','Синопа','Аполлония Понтийская','Истрия','Массалия'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5)){row[4].push(5);row[4].sort((a,b)=>a-b);}});
+['Иерусалим','Напата','Мариб','Мероэ','Таксила'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5))row[4].push(5);if(row)row[4].sort((a,b)=>a-b);});
+const jerusalem600=worldCities.find(c=>c[0]==='Иерусалим');if(jerusalem600){jerusalem600[5]=jerusalem600[5]||{};jerusalem600[5][5]='столица Иудейского царства';}
+const napata600=worldCities.find(c=>c[0]==='Напата');if(napata600){napata600[5]=napata600[5]||{};napata600[5][5]='столица Кушитского царства';}
+const marib600=worldCities.find(c=>c[0]==='Мариб');if(marib600){marib600[5]=marib600[5]||{};marib600[5][5]='столица Сабейского царства';}
 window.worldCityLayer=L.layerGroup(worldCities.filter(c=>c[4].includes(idx)).map(([name,lat,lon,info,eras,roles])=>{const role=roles?.[idx],capital=!!role&&!/(бывш|ранее|прежн|вскоре|будущ|торгов|религиоз|под властью|под влиянием)/i.test(role),marker=L.circleMarker([lat,lon],{radius:capital?7:4.5,color:'#fff',weight:capital?2.2:1.5,fillColor:capital?'#d39a27':(greekColonyNames.has(name)?'#b85f37':'#4a5d8a'),fillOpacity:1});marker.bindPopup('<strong>'+name+'</strong><br><b>'+(role?role[0].toUpperCase()+role.slice(1):(greekColonyNames.has(name)?'Греческая колония или полис':'Город / исторический центр; не столица в данном срезе'))+'</b><br>'+info);marker.bindTooltip((capital?'★ ':'')+name,{permanent:false,direction:'top',offset:[0,-5],className:'city-tooltip'});return marker;})).addTo(map);document.getElementById('cityLegendNote')?.remove();const cityNote=document.createElement('p');cityNote.id='cityLegendNote';cityNote.className='city-legend-note';cityNote.textContent='Золотая точка со звездой — столица или главный политический центр выбранной эпохи; красно-коричневые точки — греческие колонии и полисы; синие — другие города. Дата основания и историческая роль указаны в карточке точки.';document.getElementById('eraText').after(cityNote);setCityLabelsVisible(cityLabelsVisible);
 const geoLabels=[['Синай',29.8,34.1],['Ливийская пустыня',26.8,27.8]];
 window.geoLabelLayer=L.layerGroup(geoLabels.map(([name,lat,lon])=>L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:'geo-label',html:'<span style="color:#426c7b;font-style:italic;font-size:12px;white-space:nowrap;text-shadow:0 1px #fff">'+name+'</span>',iconSize:[130,18],iconAnchor:[65,9]})}))).addTo(map);
