@@ -512,10 +512,11 @@ const g5CoursePolities = new Set([
 'Visigothic Kingdom','Ostrogothic Kingdom','Vandal Kingdom','Franks','Goths','Vandals'
 ]);
 function g5IsWarringStatesPolity(raw){
- const n=String(raw||'').trim().toLowerCase().replace(/[–—−]/g,'-').replace(/\s+/g,' ');
- return /^(qin|chu|qi|yan|zhao|wei|han)(?:\s+(?:state|kingdom))?(?:\s*\(state\))?(?:\s*-\s*warring states period)?$/.test(n)
-  || /^kingdom of (qin|chu|qi|yan|zhao|wei|han)$/.test(n);
-}
+  const n=String(raw||'').trim().toLowerCase().replace(/[–—−]/g,'-').replace(/\s+/g,' ');
+  return /^(qin|chu|qi|yan|zhao|wei|han)(?:\s+(?:state|kingdom))?(?:\s*\(state\))?(?:\s*-\s*warring states period)?$/.test(n)
+   || /^kingdom of (qin|chu|qi|yan|zhao|wei|han)$/.test(n)
+   || /^(qin|chu|qi|yan|zhao|wei|han) kingdom\s*-\s*warring states period$/.test(n);
+ }
 function g5IsInGrade5Course(raw){
  const n=String(raw||'').trim().replace(/[–—−]/g,'-').replace(/\s+/g,' ');
  const lower=n.toLocaleLowerCase('en');
