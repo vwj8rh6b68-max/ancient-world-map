@@ -1291,6 +1291,7 @@ sources:[
 };
 Object.values(practiceTasks).forEach(group=>{if(Array.isArray(group))group.forEach(task=>{if(Number.isInteger(task.era)&&task.era>=5)task.era++;});});
 practiceTasks.atlas.push({q:'Найди Нововавилонское царство и Иудею около 600 г. до н. э.',a:'Около 600 г. до н. э. Вавилон был крупной державой, а Иудея находилась под его давлением. Иерусалим был захвачен позднее, в 597 и 586 гг. до н. э.',lat:32.54,lon:44.42,zoom:4,era:5});
+practiceTasks.atlas.push({q:'Найди ранний Рим — город царского периода около 600 г. до н. э.',a:'В VI веке до н. э. Рим был городом-государством в Центральной Италии. По традиции царский период завершился в 509 г. до н. э.',lat:41.89,lon:12.49,zoom:6,era:5});
 // Индексы заданий соответствуют актуальной шкале из 14 исторических срезов.
 let currentPracticeTask=null,practiceMarker=null;
 function choosePracticeTask(){
@@ -1381,6 +1382,7 @@ const bookMapSections=[
 const bookChapter=document.getElementById('bookChapter'),bookSection=document.getElementById('bookSection');
 bookMapSections.forEach(row=>{if(Number.isInteger(row.era)&&row.era>=5)row.era++;});
 const palestineTopic=bookMapSections.find(row=>/^§ 14\./.test(row.n));if(palestineTopic){palestineTopic.era=5;palestineTopic.date='ок. 600 г. до н. э.';palestineTopic.info='Срез показывает Иудейское царство под давлением Нововавилонской державы. Иерусалим был захвачен в 597 г. до н. э., а разрушен в 586 г. до н. э.; одновременно отображаются Египет и другие государства региона.';}
+['§ 38.','§ 39.'].forEach(prefix=>{const row=bookMapSections.find(x=>x.n.startsWith(prefix));if(row){row.era=5;row.date='ок. 600 г. до н. э.';row.info='Показывается ранний Рим царского периода в контексте одновременно существовавших государств Средиземноморья. Традиционная дата окончания царского периода — 509 г. до н. э.';}});
 const cartographicSectionNumbers=new Set(['5','8','11','12','13','14','15','16','17','18','20','23','24','25','26','27','28','35','36','37','38','39','40','42','43','44','45','48','49','55']);
 function isCartographicBookSection(row){const m=String(row.n||'').match(/^§\\s*(\\d+)/);return !!m&&cartographicSectionNumbers.has(m[1]);}
 function populateBookSections(){const ch=Number(bookChapter.value),rows=bookMapSections.filter(x=>x.ch===ch&&isCartographicBookSection(x));bookSection.replaceChildren(...rows.map(row=>{const o=document.createElement('option');o.value=String(bookMapSections.indexOf(row));o.textContent=row.n;return o;}));updateBookSectionInfo();}
