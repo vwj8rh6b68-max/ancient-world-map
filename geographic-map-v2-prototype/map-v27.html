@@ -628,7 +628,7 @@ function g5SelectPolity(p){
  
  if(name==='Название требует проверки')parts.push('Русское название объекта пока не подтверждено. Ошибочная подпись намеренно не показывается.');
  if(Number.isFinite(year))parts.push('Дата среза: '+(year<0?Math.abs(year)+' г. до н. э.':year+' г. н. э.')+'.');
- if(Number.isFinite(area)&&area>0)parts.push('Площадь по базе: '+Math.round(area).toLocaleString('ru-RU')+' км² (приблизительная оценка).');
+ if(Number.isFinite(area)&&area>0)parts.push((p.HistoricalReference?'Площадь справочного контура: ':'Площадь по базе: ')+Math.round(area).toLocaleString('ru-RU')+' км² (приблизительная оценка).');
  parts.push('Контур — научная реконструкция. Он не означает одинаково плотного контроля над всей территорией.');
  document.getElementById('stateInfo').textContent=parts.join(' ');
  document.getElementById('stateMedia').hidden=true;
@@ -709,10 +709,13 @@ async function loadGrade5Cliopatria(targetYear){
    l.bindPopup('<strong>'+name+'</strong><br><b>Краткая историческая справка</b><br>'+g5HistoricalBrief(p.Name,name,Number(p.Year))+(p.SourceNote?'<br><span class=\'small\'>'+p.SourceNote+'</span>':'')+'<br><span class=\'small\'>Дата исторического среза: '+(Number(p.Year)<0?Math.abs(Number(p.Year))+' г. до н. э.':Number(p.Year)+' г. н. э.')+'</span>');
   }}).addTo(g5PolityLayer);
   const unique=new Map();courseFeatures.forEach(f=>{const p=f.properties||{};if(p.Name&&!unique.has(p.Name))unique.set(p.Name,p);});
+  const currentPolityCount=new Set(courseFeatures.filter(f=>!f.properties?.HistoricalReference).map(f=>String(f.properties?.Name||'')).filter(Boolean)).size;
+  const historicalReferenceCount=new Set(courseFeatures.filter(f=>f.properties?.HistoricalReference).map(f=>String(f.properties?.Name||'')).filter(Boolean)).size;
   g5LegendEntries=[...unique.entries()].sort((a,b)=>g5Translate(a[0]).localeCompare(g5Translate(b[0]),'ru'));renderG5Legend();
   const bounds=g5PolityLayer.getBounds();
   if(!g5HasInitialFit&&bounds.isValid()){map.fitBounds(bounds,{padding:[18,18],maxZoom:4.5});g5HasInitialFit=true;}
-  periodDate.textContent='Ориентировочная дата: '+(targetYear<0?Math.abs(targetYear)+' г. до н. э.':targetYear+' г. н. э.')+' · срез Cliopatria v1.2: '+(snapshot<0?Math.abs(snapshot)+' г. до н. э.':snapshot+' г. н. э.')+' · '+unique.size+' объектов';
+  periodDate.textContent='Ориентировочная дата: '+(targetYear<0?Math.abs(targetYear)+' г. до н. э.':targetYear+' г. н. э.')+' · срез Cliopatria v1.2: '+(snapshot<0?Math.abs(snapshot)+' г. до н. э.':snapshot+' г. н. э.')+' · '+currentPolityCount+' политических образований';
+  if(historicalReferenceCount)periodDate.textContent+=' · справочных исторических контуров: '+historicalReferenceCount;
   if(!data.features.length)periodDate.textContent+=' · для этого среза контуры не найдены';
   else if(!courseFeatures.length)periodDate.textContent+=' · данные источника получены, но в этом срезе не найдено название из списка тем 5-го класса';
    const snapshotGap=Math.abs(targetYear-snapshot);if(snapshotGap>10)periodDate.textContent+=' · дата среза источника отличается от выбранной на '+snapshotGap+' лет; границы и наличие отдельных государств могут быть приблизительными.';
