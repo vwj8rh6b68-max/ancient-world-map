@@ -438,8 +438,9 @@ function shiftEraIndices(rows){
  return rows;
 }
 function mapCurrent13Index(i){return i>=5?i+1:i;}
+function mapCurrent13Eras(eras){const out=eras.map(mapCurrent13Index);if(eras.includes(4)&&eras.includes(5))out.push(5);return [...new Set(out)].sort((a,b)=>a-b);}
 function mapCurrent13Roles(roles={}){const next={};Object.entries(roles).forEach(([k,v])=>{next[mapCurrent13Index(Number(k))]=v;});return next;}
-function shiftCurrent13EraRows(rows){rows.forEach(row=>{if(Array.isArray(row[4]))row[4]=row[4].map(mapCurrent13Index);if(row[5]&&typeof row[5]==='object')row[5]=mapCurrent13Roles(row[5]);});return rows;}
+function shiftCurrent13EraRows(rows){rows.forEach(row=>{if(Array.isArray(row[4]))row[4]=mapCurrent13Eras(row[4]);if(row[5]&&typeof row[5]==='object')row[5]=mapCurrent13Roles(row[5]);});return rows;}
 const map=L.map('map',{zoomControl:true,preferCanvas:true,zoomSnap:0.25,zoomDelta:0.5,wheelPxPerZoomLevel:160,zoomAnimation:true,fadeAnimation:true,markerZoomAnimation:true}).setView([29.0,35.0],4);
 map.attributionControl.remove();
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:8,attribution:''}).addTo(map);
@@ -1032,7 +1033,7 @@ const saisCity=cities.find(row=>row[0]==='Саис');if(saisCity){saisCity[4]=[4
 const memphis=cities.find(row=>row[0]==='Мемфис');
 if(memphis){memphis[5]=memphis[5]||{};memphis[5][1]='главный политический центр Египта эпохи Древнего царства';}
 
-const setEgyptCity=(name,eras,roles={})=>{const row=cities.find(c=>c[0]===name);if(row){row[4]=eras.map(mapCurrent13Index);row[5]=mapCurrent13Roles(roles);}};
+const setEgyptCity=(name,eras,roles={})=>{const row=cities.find(c=>c[0]===name);if(row){row[4]=mapCurrent13Eras(eras);row[5]=mapCurrent13Roles(roles);}};
 setEgyptCity('Саис',[4,5],{});
 setEgyptCity('Мемфис',[1,2,3,4,5,6,7,8,9,10,11,12],{1:'главный политический центр Египта эпохи Древнего царства'});
 setEgyptCity('Гиза',[1,2,3,4,5,6,7,8,9,10,11,12],{});
@@ -1144,7 +1145,8 @@ worldCities.push(
  ['Гуцзан (Увэй)',37.93,102.64,'Главный город государства Ранняя Лян в Северо-Западном Китае.',[11],{11:'столица Ранней Лян'}],
  ['Чэнду',30.67,104.06,'Столица государства Чэн-Хань в Сычуани до его падения в 347 г. н. э.',[11],{11:'столица Чэн-Хань'}],
  ['Лунчэн (Чаоян)',41.57,120.45,'Один из главных центров государства Ранняя Янь в IV веке н. э.',[11],{11:'столица Ранней Янь'}],
- ['Пинчэн (Датун)',40.08,113.30,'Столица Северной Вэй в V веке н. э.',[12],{12:'столица Северной Вэй'}]
+ ['Пинчэн (Датун)',40.08,113.30,'Столица Северной Вэй в V веке н. э.',[12],{12:'столица Северной Вэй'}],
+ ['Иерусалим',31.778,35.235,'Столица Иудейского царства до вавилонского завоевания; позднее важный город и религиозный центр.',[4,5,6,7,8,9,10,11,12],{4:'столица Иудейского царства',5:'столица Иудейского царства'}]
 );
 worldCities.push(
  ['Хаттуса',40.02,34.61,'Столица Хеттского царства в центральной Анатолии.',[3],{3:'столица Хеттского царства'}],
@@ -1207,6 +1209,8 @@ setWorldCity('Синопа',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Массалия',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Эмпорий',[5,6,7,8,9,10,11,12],{});
 setWorldCity('Аполлония Понтийская',[5,6,7,8,9,10,11,12],{});
+setWorldCity('Сибарис',[4,5],{});
+['Византий','Кирена','Ольвия','Пантикапей','Синопа','Аполлония Понтийская','Истрия','Массалия'].forEach(name=>{const row=worldCities.find(c=>c[0]===name);if(row&&!row[4].includes(5)){row[4].push(5);row[4].sort((a,b)=>a-b);}});
 window.worldCityLayer=L.layerGroup(worldCities.filter(c=>c[4].includes(idx)).map(([name,lat,lon,info,eras,roles])=>{const role=roles?.[idx],capital=!!role&&!/(бывш|ранее|прежн|вскоре|будущ|торгов|религиоз|под властью|под влиянием)/i.test(role),marker=L.circleMarker([lat,lon],{radius:capital?7:4.5,color:'#fff',weight:capital?2.2:1.5,fillColor:capital?'#d39a27':(greekColonyNames.has(name)?'#b85f37':'#4a5d8a'),fillOpacity:1});marker.bindPopup('<strong>'+name+'</strong><br><b>'+(role?role[0].toUpperCase()+role.slice(1):(greekColonyNames.has(name)?'Греческая колония или полис':'Город / исторический центр; не столица в данном срезе'))+'</b><br>'+info);marker.bindTooltip((capital?'★ ':'')+name,{permanent:false,direction:'top',offset:[0,-5],className:'city-tooltip'});return marker;})).addTo(map);document.getElementById('cityLegendNote')?.remove();const cityNote=document.createElement('p');cityNote.id='cityLegendNote';cityNote.className='city-legend-note';cityNote.textContent='Золотая точка со звездой — столица или главный политический центр выбранной эпохи; красно-коричневые точки — греческие колонии и полисы; синие — другие города. Дата основания и историческая роль указаны в карточке точки.';document.getElementById('eraText').after(cityNote);setCityLabelsVisible(cityLabelsVisible);
 const geoLabels=[['Синай',29.8,34.1],['Ливийская пустыня',26.8,27.8]];
 window.geoLabelLayer=L.layerGroup(geoLabels.map(([name,lat,lon])=>L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:'geo-label',html:'<span style="color:#426c7b;font-style:italic;font-size:12px;white-space:nowrap;text-shadow:0 1px #fff">'+name+'</span>',iconSize:[130,18],iconAnchor:[65,9]})}))).addTo(map);
