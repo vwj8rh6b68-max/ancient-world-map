@@ -541,6 +541,16 @@ Object.assign(g5Names,{
  'Warring States period':'Царства эпохи Сражающихся царств'
 });
 Object.assign(g5Names,{'New Babylonian Empire':'Нововавилонское царство','Chaldean Empire':'Нововавилонское царство','Chaldean Kingdom':'Нововавилонское царство','Chaldean Dynasty':'Нововавилонская династия','Roman Kingdom':'Римское царство','Kingdom of Rome':'Римское царство','Early Rome':'Ранний Рим','Nabataea':'Набатея','Kingdom of Saba':'Сабейское царство','Saba':'Сабейское царство','Sheba':'Сабейское царство','Meroitic Kingdom':'Мероитское царство','Meroitic State':'Мероитское царство','Kingdom of Himyar':'Химьярское царство','Andhra Dynasty':'Династия Сатаваханов','Andhra Kingdom':'Государство Сатаваханов','Andhra':'Сатаваханы'});
+// Итоговые школьные названия для отображаемых политических образований.
+Object.assign(g5Names,{
+ 'Hittites':'Хеттское царство','Babylon':'Вавилонское царство','Akkad':'Аккадское царство','Kush':'Царство Куш',
+ 'Carthage':'Карфагенское государство','Phoenicia':'Финикийские города','Parthia':'Парфянская держава',
+ 'Scythians':'Скифские объединения','Sarmatians':'Сарматские объединения',
+ 'Minoan civilization':'Минойские центры Крита','Minoan Crete':'Минойские центры Крита',
+ 'Mycenaean Greece':'Микенские царства','Mycenaean civilization':'Микенские царства',
+ 'Greek Colonies':'Греческие колонии','Greek city-states':'Греческие полисы',
+ 'Warring States':'Царства эпохи Сражающихся царств','Warring States period':'Царства эпохи Сражающихся царств'
+});
 function g5Translate(n){const v=String(n||'').trim();if(!v)return 'Название не установлено';if(idx===8&&g5IsWarringStatesPolity(v)){const m=v.match(/^(qin|chu|qi|yan|zhao|wei|han)/i);const labels={qin:'Цинь',chu:'Чу',qi:'Ци',yan:'Янь',zhao:'Чжао',wei:'Вэй',han:'Хань'};if(m)return 'Царство '+labels[m[1].toLowerCase()];}if(g5Names[v])return g5Names[v];
  const patterns=[[/^Kingdom of (.+)$/i,(_,x)=>'≈ Царство '+g5TransliterateName(x)],[/^(.+) Kingdom$/i,(_,x)=>'Царство '+g5TransliterateName(x)],[/^(.+) Empire$/i,(_,x)=>'≈ Держава '+g5TransliterateName(x)],[/^(.+) Dynasty$/i,(_,x)=>'≈ Династия '+g5TransliterateName(x)],[/^(.+) dynasty$/i,(_,x)=>'Династия '+g5TransliterateName(x)],[/^(.+) city-states$/i,(_,x)=>'≈ города-государства '+g5TransliterateName(x)],[/^(.+) Civilization$/i,(_,x)=>'≈ цивилизация '+g5TransliterateName(x)],[/^(.+) civilization$/i,(_,x)=>'Цивилизация '+g5TransliterateName(x)]];
  for(const [re,fn] of patterns){const m=v.match(re);if(m)return fn(...m);}
