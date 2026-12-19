@@ -910,6 +910,7 @@ function campaignMotionTick(){
 }
 function campaignStartMotion(){
  if(campaignTourPlaying||!campaignTourLayer)return;
+ if(campaignTourMarker&&campaignTourLayer.hasLayer(campaignTourMarker)){campaignTourLayer.removeLayer(campaignTourMarker);campaignTourMarker=null;}
  const campaign=campaigns[campaignActiveOrder[campaignTourIndex]],kind=campaignCharacterKind(campaign,campaign.stops[campaignStopIndex])||'assyrian';
  campaignMotionMarkers=[];
  const primaryPath=campaign.segments.find(path=>Array.isArray(path)&&path.length>1);
