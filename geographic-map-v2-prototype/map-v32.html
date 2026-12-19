@@ -917,7 +917,7 @@ function campaignStartMotion(){
  campaignMotionMarkers=[];
  const primaryPath=[];campaign.segments.filter(path=>Array.isArray(path)&&path.length>1).forEach(path=>{path.forEach((point,i)=>{if(!primaryPath.length||i>0||point[0]!==primaryPath[primaryPath.length-1][0]||point[1]!==primaryPath[primaryPath.length-1][1])primaryPath.push(point);});});
  if(primaryPath.length>1){const marker=L.marker(primaryPath[0],{icon:campaignCharacterIcon(kind),zIndexOffset:1400,keyboard:false}).addTo(campaignTourLayer);campaignMotionMarkers.push({marker,path:primaryPath,duration:Math.max(9000,Math.min(26000,9000+primaryPath.length*1100))});}
- if(!campaignMotionMarkers.length)return;
+ if(!campaignMotionMarkers.length){campaignStopTimer();return;}
  campaignMotionStarted=Date.now();campaignTourPlaying=true;
  const p=document.getElementById('campaignPlay');if(p)p.textContent='Ⅱ Остановить анимацию';
  campaignMarchTimer=setInterval(campaignMotionTick,35);
@@ -1461,6 +1461,10 @@ const quizBank=[
 {"topic":"rome","level":"oge","q":"Какое последствие имели победы Рима в Пунических войнах?","a":["Рим усилил влияние в Западном Средиземноморье","Рим потерял Италию","Карфаген подчинил себе Рим","Рим объединил Китай"],"correct":0,"why":"Победа над Карфагеном укрепила позиции Рима в Западном Средиземноморье."},
 {"topic":"rome","level":"ege","q":"Какое утверждение правильно описывает изменение римской государственности?","a":["Рим прошёл путь от города и республики к обширной империи","Римская империя существовала до основания города Рима","Республика возникла после падения Западной Римской империи","Рим никогда не расширял территорию за пределы Италии"],"correct":0,"why":"История Рима включает царский период, республику и империю."},
 {"topic":"rome","level":"ege","q":"Какое событие произошло раньше падения Западной Римской империи в 476 году?","a":["Разделение управления Римской империей между западной и восточной частями","Объединение Китая царством Цинь","Правление Хаммурапи","Объединение Египта Нармером"],"correct":0,"why":"Разделение империи на западную и восточную части относится к позднеримской истории IV века н. э."}
+,{"q":"На каком побережье находились главные города Финикии?","a":["На восточном побережье Средиземного моря","На берегу Балтийского моря","На побережье Индийского океана","На берегу Красного моря"],"correct":0,"why":"Финикийские города располагались на восточном побережье Средиземного моря.","topic":"phoenicia","level":"vpr"},
+{"q":"Какое изобретение финикийцев оказало большое влияние на развитие письменности?","a":["Алфавитное письмо","Клинописная табличка как единственный вид письма","Бумажные деньги","Печатный станок"],"correct":0,"why":"Финикийское алфавитное письмо повлияло на развитие ряда последующих алфавитов.","topic":"phoenicia","level":"vpr"},
+{"q":"Какие города были важными центрами Финикии?","a":["Тир и Сидон","Афины и Спарта","Ур и Урук","Рим и Помпеи"],"correct":0,"why":"Тир и Сидон были известными финикийскими городами-портами.","topic":"phoenicia","level":"vpr"},
+{"q":"Как назывался главный орган управления в Римской республике, состоявший из знатных и влиятельных граждан?","a":["Сенат","Сатрапия","Народное собрание Спарты","Фараон"],"correct":0,"why":"Сенат играл важную роль в политической жизни Римской республики.","topic":"rome","level":"vpr"}
 ];
 const quizPanel=document.getElementById('quizPanel'),teacherPanel=document.getElementById('teacherPanel');
 function showPanel(panel){quizPanel.hidden=panel!==quizPanel;teacherPanel.hidden=panel!==teacherPanel;panel.scrollIntoView({behavior:'smooth',block:'start'});}
