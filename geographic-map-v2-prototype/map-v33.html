@@ -470,6 +470,26 @@ const g5Names={
 // Упрощённые подписи для школьного атласа: мелкие политические образования не перегружают карту.
 'Vakataka Kingdom':'Соседние царства Индии','Vakataka Empire':'Соседние царства Индии','Kadamba Empire':'Соседние царства Индии','Kadamba Kingdom':'Соседние царства Индии','Maitraka Dynasty':'Соседние царства Индии','Maitraka Kingdom':'Соседние царства Индии','Kamarupa Kingdom':'Соседние царства Индии','Kamarupa':'Соседние царства Индии','Kalabhra Dynasty':'Соседние царства Индии','Western Satraps':'Соседние царства Индии','Western Kshatrapas':'Соседние царства Индии','Anuradhapura':'Островное царство Шри-Ланки','Late Pallava Empire':'Южноиндийские царства','Pallava Empire':'Южноиндийские царства','Indo-Greek Kingdom':'Индо-греческое царство','Indo-Scythian Kingdom':'Северо-западные царства Индии','Indo-Parthian Kingdom':'Северо-западные царства Индии','Kidarites':'Северо-западные царства Индии','White Huns':'Эфталиты','Naukratis':'Навкратис','Naucratis':'Навкратис'
 };
+// Единые школьные подписи: различаем государство, народ, город и культурный регион.
+Object.assign(g5Names,{
+ 'Hittites':'Хеттское царство',
+ 'Babylon':'Вавилонское царство',
+ 'Akkad':'Аккадское царство',
+ 'Kush':'Царство Куш',
+ 'Carthage':'Карфагенское государство',
+ 'Phoenicia':'Финикийские города',
+ 'Parthia':'Парфянская держава',
+ 'Scythians':'Скифские объединения',
+ 'Sarmatians':'Сарматские объединения',
+ 'Minoan civilization':'Минойские центры Крита',
+ 'Minoan Crete':'Минойские центры Крита',
+ 'Mycenaean Greece':'Микенские царства',
+ 'Mycenaean civilization':'Микенские царства',
+ 'Greek Colonies':'Греческие колонии',
+ 'Greek city-states':'Греческие полисы',
+ 'Warring States':'Царства эпохи Сражающихся царств',
+ 'Warring States period':'Царства эпохи Сражающихся царств'
+});
 function g5TransliterateName(v){
  const words={'A':'А','B':'Б','C':'К','D':'Д','E':'Э','F':'Ф','G':'Г','H':'Х','I':'И','J':'Дж','K':'К','L':'Л','M':'М','N':'Н','O':'О','P':'П','Q':'К','R':'Р','S':'С','T':'Т','U':'У','V':'В','W':'В','X':'Кс','Y':'Й','Z':'З'};
  return String(v).replace(/sch/gi,'ш').replace(/sh/gi,'ш').replace(/ch/gi,'ч').replace(/zh/gi,'ж').replace(/kh/gi,'х').replace(/th/gi,'т').replace(/ph/gi,'ф').replace(/ck/gi,'к').replace(/qu/gi,'кв').replace(/c(?=[eiy])/gi,'с').replace(/c/gi,'к').replace(/j/gi,'дж').replace(/w/gi,'в').replace(/x/gi,'кс').replace(/[A-Za-z]/g,c=>{const r=words[c.toUpperCase()]||c;return c===c.toLowerCase()?r.toLowerCase():r;}).replace(/\s+/g,' ').trim();
