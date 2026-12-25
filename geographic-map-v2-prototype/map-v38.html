@@ -1215,7 +1215,7 @@ function g5DisplayName(p,year=g5TargetYears[idx]){const name=g5Translate(p.Name,
 function g5SelectPolity(p){
  const name=g5DisplayName(p),year=Number(p.Year),rawName=String(p.Name||''),polityParts=g5ActiveFeatures.filter(f=>f.properties?.Name===rawName),sumArea=polityParts.reduce((sum,f)=>sum+Number(f.properties?.AreaSqKM||0),0),area=sumArea>0?sumArea:Number(p.AreaSqKM);
  document.getElementById('stateTitle').textContent=name;
- const parts=[g5HistoricalBrief(rawName,name,year)];if(p.SourceNote)parts.push(p.SourceNote);if(p.OriginalName)parts.push('Название в исходной базе: '+p.OriginalName+'.');else if(g5IsApproximateName(rawName))parts.push('Название в исходной базе сохранено без непроверенной транслитерации: '+rawName+'.');
+ const parts=[g5HistoricalBrief(rawName,name,year)];if(p.SourceNote)parts.push(p.SourceNote);if(p.OriginalName)parts.push('Название в исходной базе: '+p.OriginalName+'.');else parts.push('Название в исходной базе: '+rawName+'.');
  
  if(name==='Название требует проверки')parts.push('Русское название объекта пока не подтверждено. Ошибочная подпись намеренно не показывается.');
  if(Number.isFinite(year))parts.push('Дата среза: '+(year<0?Math.abs(year)+' г. до н. э.':year+' г. н. э.')+'.');
@@ -1283,7 +1283,7 @@ async function loadGrade5Cliopatria(targetYear){const request=++g5PolityRequest,
  const status=['Выбранная дата: '+g5YearText(targetYear),'срез Cliopatria: '+g5YearText(snapshot),current+' '+g5Plural(current,'объект','объекта','объектов')+' учебного слоя'];if(g5ShowAllPolities)status[2]=current+' '+g5Plural(current,'объект','объекта','объектов')+' расширенного слоя';if(refs)status.push(refs+' '+g5Plural(refs,'справочный контур','справочных контура','справочных контуров')+' (пунктир)');if(data.offline)status.push('сохранённая копия из этого браузера');if(snapshot!==targetYear)status.push('Внимание: дата геометрии отличается от выбранной.');
  if(filteredOut.length)status.push('Скрыто фильтром: '+new Set(filteredOut).size+' '+g5Plural(new Set(filteredOut).size,'название','названия','названий')+'.');if(!data.features.length)status.push('В источнике нет геометрий для этого среза.');if(!features.length&&data.features.length)status.push('Нет пригодных объектов выбранного режима.');
  if(targetYear===-600||targetYear===-50){const checks=targetYear===-600?[['Иудейское царство',/judah/i],['Мидия',/media|median|medes/i],['Лидия',/lydia/i],['Сабейское царство',/saba/i],['Римское царство',/roman kingdom|kingdom of rome|early rome/i]]:[['Канва',/kanva/i],['Сатаваханы',/satavahana|andhra/i]];const absent=checks.filter(([,re])=>!data.features.some(f=>re.test(g5FeatureName(f)))).map(([label])=>label),hidden=checks.filter(([,re])=>data.features.some(f=>re.test(g5FeatureName(f)))&&!features.some(f=>re.test(g5FeatureName(f)))).map(([label])=>label);if(absent.length)status.push('Нет отдельной геометрии в источнике: '+absent.join(', ')+'.');if(hidden.length)status.push('Есть в источнике, скрыто фильтром: '+hidden.join(', ')+'.');}
- if(targetYear===-256){const cnt=new Set(features.filter(f=>g5IsWarringStatesPolity(g5FeatureName(f))).map(f=>g5Translate(g5FeatureName(f),targetYear))).size;status.push('Китайских царств в учебном слое: '+cnt+'.');}
+ if(targetYear===-256){const cnt=new Set(features.filter(f=>g5IsWarringStatesPolity(g5FeatureName(f))).map(f=>g5Translate(g5FeatureName(f),targetYear))).size;status.push('Семь крупных царств Китая — показано: '+cnt+'.');}
  if(targetYear===-700)status.push('Поход Асархаддона 671 г. до н. э. доступен отдельно в меню событий.');if(targetYear===-500)status.push('Египет входит в державу Ахеменидов; отдельное государство не показано.');if(targetYear>=91)status.push('Египет — часть римского мира, не самостоятельное царство.');if(targetYear===-331)status.push('Египет после завоевания Александром; отдельный контур Птолемеев не используется.');status.push(...notes);dateEl.textContent=status.join(' · ');
  if(typeof applyV37Layers==='function')applyV37Layers();
  }catch(e){if(request!==g5PolityRequest)return;dateEl.textContent='Выбранная дата: '+g5YearText(targetYear)+' · исторические контуры не загрузились: '+e.message;keyEl.textContent='Слой временно недоступен. Повторите загрузку или используйте уже посещённые эпохи.';document.getElementById('g5LegendCount').textContent='Нет данных';}}
@@ -1434,7 +1434,7 @@ const campaigns={
  S('Таксила',33.74,72.84,'326 г. до н. э.','Крупный центр северо-запада Индийского субконтинента.',[[35.1,68.65],[34.6,69.2],[34.25,71.5]]),
  S('Район Гидаспа (Джелам)',32.7,73.5,'326 г. до н. э.','Граница расширения в Пенджабе показана ориентировочно.'),
  S('Район Гифасиса (Биас)',31.6,75.6,'326 г. до н. э.','Восточный предел этого похода; далее армия не пошла.')]),
- E('Возвращение (325–323 гг. до н. э.)',[
+ E('Возвращение (326–323 гг. до н. э.)',[
  S('Район Гифасиса (Биас)',31.6,75.6,'326 г. до н. э.','Начало обратного пути после прекращения продвижения на восток.'),
  S('Нижний Инд',25.5,68.5,'325 г. до н. э.','Обобщённый ориентир возвращения из Индии.',[[31.0,73.6],[29.5,71.5],[27.5,69.2]]),
  S('Юг Ирана (Гедросия)',26.3,62.2,'325 г. до н. э.','Один из районов возвращения; отряды двигались различными путями.',[[25.8,66.4],[26,64.4]]),
@@ -1495,7 +1495,7 @@ function campaignUpdatePanel(moving=false){
  document.getElementById('campaignStage').value=String(target.episode);
  document.getElementById('campaignPlayerTitle').textContent=c.title+' · '+c.period;
  document.getElementById('campaignPlayerCount').textContent='Этап '+(target.episode+1)+' из '+c.episodes.length+' · Ориентир '+(campaignStopIndex+1)+' из '+campaignStops.length;
- document.getElementById('campaignPlayerInfo').textContent=target.chapter+' · '+(moving&&target!==st?st.name+' → ':'')+target.name+' — '+target.date+'. '+target.info;
+ document.getElementById('campaignPlayerInfo').textContent=target.chapter+' · '+(moving&&target!==st?st.name+' → ':'')+target.name+' — '+target.date.replace(/\.$/,'')+'. '+target.info;
  document.getElementById('campaignContext').textContent=c.note;
  document.getElementById('campaignPrev').disabled=campaignStopIndex===0&&!campaignProgress;
  document.getElementById('campaignNext').disabled=campaignStopIndex>=campaignStops.length-1;
@@ -1510,7 +1510,7 @@ function campaignDrawCurrent(fit=false){
  campaignStops.forEach((p,i)=>{
  if(p.leg){const line=L.polyline(p.leg,{color,weight:i<=campaignStopIndex?4:2.8,opacity:i<=campaignStopIndex?.93:.62,dashArray:i<=campaignStopIndex?null:'6 7',interactive:true}).addTo(campaignTourLayer);line.bindTooltip(p.chapter+' · '+p.name+' ('+p.date+')',{sticky:true});}
  const dot=L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1.5,fillColor:color,fillOpacity:.9}).addTo(campaignTourLayer);
- dot.bindTooltip(p.name+' · '+p.date,{direction:'top'});dot.on('click',()=>{campaignStopTimer();campaignStopIndex=i;campaignProgress=0;campaignDrawCurrent(false);});
+ dot.bindTooltip(p.name+' · '+p.date,{direction:'top'});dot.on('click',()=>{campaignStopTimer();campaignStopIndex=i;campaignProgress=0;campaignDrawCurrent(false);campaignStopTimer();});
  group.push([p.lat,p.lon]);
  });
  campaignTourMarker=L.marker([st.lat,st.lon],{icon:campaignIcon(c),zIndexOffset:1400,keyboard:false}).addTo(campaignTourLayer);
